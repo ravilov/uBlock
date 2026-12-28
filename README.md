@@ -11,25 +11,31 @@
 
 <h1 align="center">
 <sub>
-![](/ravilov/uBlock/blob/master/src/img/ublock.svg)
+
+![](https://github.com/ravilov/uBlock/blob/master/src/img/ublock.svg)
+
 </sub>
 uBlock Origin (uBO)
 </h1>
 
 | Browser   | Install from ... | Status |
 | :-------: | ---------------- | ------ |
-| ![Get uBlock Origin for Firefox](/user-attachments/assets/b0136512-56a5-4856-8c50-4971c957a24f) | [Firefox Add-ons](https://addons.mozilla.org/addon/ublock-origin/) | [uBO works best on Firefox](/gorhill/uBlock/wiki/uBlock-Origin-works-best-on-Firefox) |
-| ![Get uBlock Origin for Microsoft Edge](/user-attachments/assets/3a7569f8-688b-4eb1-a643-8d0fe173aefe) | [Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/odfafepnkmbhccpbejgmiehpchacaeak) | [Moving the Microsoft Edge extensions ecosystem forward with Manifest Version 3](https://blogs.windows.com/msedgedev/2026/08/07/moving-the-microsoft-edge-extensions-ecosystem-forward-with-manifest-version-3/): "Beginning in August 2026, Microsoft Edge will start the consumer transition away from Manifest Version 2 (MV2) extensions and toward MV3. Our goal is to complete the consumer transition by the end of 2026, with enterprise deprecation following in early 2027." |
-| ![Get uBlock Origin for Opera](/user-attachments/assets/938f080c-fe64-4e48-8b89-4bfceabb56e6) | [Opera Add-ons](https://addons.opera.com/extensions/details/ublock/) |
-| ![Get uBlock Origin for Chromium](/user-attachments/assets/5463ef88-873b-4516-8514-5277664cfde7) | Removed | [Manifest V2 support timeline](https://developer.chrome.com/docs/extensions/develop/migrate/mv2-deprecation-timeline#aug_31st_2026_all_remaining_manifest_v2_extensions_removed_from_the_chrome_web_store): "Aug 31st 2026: All remaining Manifest V2 extensions removed from the Chrome Web Store"<br/>[About Google Chrome's "This extension may soon no longer be supported"](https://github.com/uBlockOrigin/uBlock-issues/wiki/About-Google-Chrome's-%22This-extension-may-soon-no-longer-be-supported%22) |
-| ![Get uBlock Origin for Thunderbird](/user-attachments/assets/2e9037c4-836d-44c1-a716-ba96e89daaff) | [Thunderbird Add-ons](https://addons.thunderbird.net/thunderbird/addon/ublock-origin/) | [No longer updated and stuck at 1.49.2.](https://github.com/uBlockOrigin/uBlock-issues/issues/2928) Later versions require "GitHub - Releases". |
-| ![Get uBlock Origin through GitHub](https://upload.wikimedia.org/wikipedia/commons/c/c2/GitHub_Invertocat_Logo.svg) | [GitHub - Releases](/ravilov/uBlock/releases) | Stable and development versions on Firefox, Chromium MV2, and Thunderbird. Must be placed manually into web browsers; the Chromium and Thunderbird versions usually won't auto-update. |
+| ![Get uBlock Origin for Firefox](https://github.com/user-attachments/assets/b0136512-56a5-4856-8c50-4971c957a24f) | [Firefox Add-ons](https://addons.mozilla.org/addon/ublock-origin/) | [uBO works best on Firefox](https://github.com/gorhill/uBlock/wiki/uBlock-Origin-works-best-on-Firefox) |
+| ![Get uBlock Origin for Microsoft Edge](https://github.com/user-attachments/assets/3a7569f8-688b-4eb1-a643-8d0fe173aefe) | [Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/odfafepnkmbhccpbejgmiehpchacaeak) | [Moving the Microsoft Edge extensions ecosystem forward with Manifest Version 3](https://blogs.windows.com/msedgedev/2026/08/07/moving-the-microsoft-edge-extensions-ecosystem-forward-with-manifest-version-3/): "Beginning in August 2026, Microsoft Edge will start the consumer transition away from Manifest Version 2 (MV2) extensions and toward MV3. Our goal is to complete the consumer transition by the end of 2026, with enterprise deprecation following in early 2027." |
+| ![Get uBlock Origin for Opera](https://github.com/user-attachments/assets/938f080c-fe64-4e48-8b89-4bfceabb56e6) | [Opera Add-ons](https://addons.opera.com/extensions/details/ublock/) |
+| ![Get uBlock Origin for Chromium](https://github.com/user-attachments/assets/5463ef88-873b-4516-8514-5277664cfde7) | Removed | [Manifest V2 support timeline](https://developer.chrome.com/docs/extensions/develop/migrate/mv2-deprecation-timeline#aug_31st_2026_all_remaining_manifest_v2_extensions_removed_from_the_chrome_web_store): "Aug 31st 2026: All remaining Manifest V2 extensions removed from the Chrome Web Store"<br/>[About Google Chrome's "This extension may soon no longer be supported"](https://github.com/uBlockOrigin/uBlock-issues/wiki/About-Google-Chrome's-%22This-extension-may-soon-no-longer-be-supported%22) |
+| ![Get uBlock Origin for Thunderbird](https://github.com/user-attachments/assets/2e9037c4-836d-44c1-a716-ba96e89daaff) | [Thunderbird Add-ons](https://addons.thunderbird.net/thunderbird/addon/ublock-origin/) | [No longer updated and stuck at 1.49.2.](https://github.com/uBlockOrigin/uBlock-issues/issues/2928) Later versions require "GitHub - Releases". |
+| ![Get uBlock Origin through GitHub](https://upload.wikimedia.org/wikipedia/commons/c/c2/GitHub_Invertocat_Logo.svg) | [GitHub - Releases](https://github.com/ravilov/uBlock/releases) | Stable and development versions on Firefox, Chromium MV2, and Thunderbird. Must be placed manually into web browsers; the Chromium and Thunderbird versions usually won't auto-update. |
 
 <h3> Related: 
 <sub>
-![](/ravilov/uBlock/blob/master/platform/mv3/extension/img/ublock.svg)
+
+![](https://github.com/ravilov/uBlock/blob/master/platform/mv3/extension/img/ublock.svg)
+
 </sub>
-[uBlock Origin Lite](/uBlockOrigin/uBOL-home)
+
+[uBlock Origin Lite](https://github.com/uBlockOrigin/uBOL-home)
+
 </h3>
 
 
@@ -58,28 +64,10 @@ Ads, "unintrusive" or not, are just the visible portion of the privacy-invading 
 
 ## Documentation
 
-<table>
-    <thead>
-        <tr>
-            <th>Basic Mode</th>
-            <th>Advanced Mode</th>
-        </tr>
-    </thead>
-    <tbody>
-        <tr>
-            <td>The [simple popup user interface](/ravilov/uBlock/wiki/Quick-guide:-popup-user-interface) for an install-it-and-forget-it type of installation that is configured optimally by default.</td>
-            <td>The [advanced popup user interface](/ravilov/uBlock/wiki/Dynamic-filtering:-quick-guide) includes a point-and-click firewall that is configurable on a per-site basis.</td>
-        </tr>
-        <tr>
-            <td align="center" valign="top">
-              [![](https://user-images.githubusercontent.com/585534/232531044-c4ac4dd5-0b60-4c1e-aabb-914be04b846c.png)](https://github.com/ravilov/uBlock/wiki/Quick-guide:-popup-user-interface)
-            </td>
-            <td align="center" valign="top">
-              [![](https://user-images.githubusercontent.com/585534/232531439-a8f81cc3-6622-45c4-8b32-7348cecf6e98.png)](https://github.com/ravilov/uBlock/wiki/Dynamic-filtering:-quick-guide)
-            </td>
-        </tr>
-    </tbody>
-</table>
+| Basic Mode | Advanced Mode |
+| :--: | :--: |
+| The [simple popup user interface](https://github.com/ravilov/uBlock/wiki/Quick-guide:-popup-user-interface) for an install-it-and-forget-it type of installation that is configured optimally by default. | The [advanced popup user interface](https://github.com/ravilov/uBlock/wiki/Dynamic-filtering:-quick-guide) includes a point-and-click firewall that is configurable on a per-site basis. |
+| [![](https://user-images.githubusercontent.com/585534/232531044-c4ac4dd5-0b60-4c1e-aabb-914be04b846c.png)](https://github.com/ravilov/uBlock/wiki/Quick-guide:-popup-user-interface) | [![](https://user-images.githubusercontent.com/585534/232531439-a8f81cc3-6622-45c4-8b32-7348cecf6e98.png)](https://github.com/ravilov/uBlock/wiki/Dynamic-filtering:-quick-guide) |
 
 Visit the [Wiki][Wiki] for documentation.
 
