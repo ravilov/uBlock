@@ -297,6 +297,18 @@ export function commitFramework(beginTemplate, endTemplate, secret) {
         beginCode = safeReplace(beginCode, 'self.$scriptletFunctionRefs$',
             `/* ${scriptletFunctions.size} */ [${Array.from(scriptletFunctions.keys()).join(',')}]`
         );
+        const userdeps = Array.from(allFunctions.values().filter(function(a) {
+            if ( !a.startsWith( 'function zeta_' ) ) {
+                return false;
+            }
+            if ( this.includes( a ) ) {
+                return false;
+            }
+            return true;
+        }.bind( Array.from(scriptletFunctions.keys()) ));
+        beginCode = safeReplace(beginCode, 'self.$scriptletDepFunctionRefs$',
+            `/* ${userdeps.length} */ [${userdeps.join(',')}]`
+        );
         beginCode = safeReplace(beginCode, 'self.$scriptletFunctions$',
             Array.from(allFunctions.values()).sort((a, b) => {
                 if ( a.startsWith('function zeta_') ) {
