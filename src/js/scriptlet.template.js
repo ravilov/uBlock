@@ -125,7 +125,12 @@ if ( $hasRegexes$ ) {
 if ( todo.size && todo.has(0) === false ) {
     const arglists = self.$scriptletArglists$;
     const args = self.$scriptletArgs$;
-    const { functionRefs } = scriptletGlobals;
+    const { functionDeps, functionRefs } = scriptletGlobals;
+    for ( const [ name, ref ] of functionDeps ) {
+        const fn = ref; /* FIXME */
+        try { fn(); }
+        catch (err) { console.error(`unable to include dependency [${name}]: ${err}`); }
+    }
     for ( const ref of todo ) {
         if ( ref < 0 ) { continue; }
         if ( todo.has(~ref) ) { continue; }
