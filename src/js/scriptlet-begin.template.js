@@ -86,6 +86,7 @@ scriptletGlobals.origins = (( ) => {
 })();
 
 scriptletGlobals.functionRefs = self.$scriptletFunctionRefs$;
+scriptletGlobals.functionDeps = self.$scriptletDepFunctionRefs$;
 
 /******************************************************************************/
 
