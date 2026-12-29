@@ -88,7 +88,7 @@ function compileRegexOrPathTarget(target) {
 /******************************************************************************/
 
 function createScriptletCoreCode(allFunctions, resourceEntry) {
-    allFunctions.set(resourceEntry.name, resourceEntry.code);
+    allFunctions.set(resourceEntry.name, [ resourceEntry.token, resourceEntry.code ]);
     if ( Boolean(resourceEntry.dependencies?.length) === false ) { return; }
     const dependencies = resourceEntry.dependencies.slice();
     while ( dependencies.length !== 0 ) {
@@ -96,7 +96,7 @@ function createScriptletCoreCode(allFunctions, resourceEntry) {
         const details = resourceDetails.get(token);
         if ( details === undefined ) { continue; }
         if ( allFunctions.has(details.name) ) { continue; }
-        allFunctions.set(details.name, details.code);
+        allFunctions.set(details.name, [ token, details.code ]);
         if ( Array.isArray(details.dependencies) === false ) { continue; }
         dependencies.push(...details.dependencies);
     }
@@ -297,20 +297,21 @@ export function commitFramework(beginTemplate, endTemplate, secret) {
         beginCode = safeReplace(beginCode, 'self.$scriptletFunctionRefs$',
             `/* ${scriptletFunctions.size} */ [${Array.from(scriptletFunctions.keys()).join(',')}]`
         );
-        const userdeps = Array.from(allFunctions.values().filter(function(a) {
-            if ( !a.startsWith( 'function zeta_' ) ) {
-                return false;
-            }
-            if ( this.includes( a ) ) {
-                return false;
-            }
-            return true;
-        }.bind( Array.from(scriptletFunctions.keys()) ));
+        const userdeps = Array.from(allFunctions.entries())
+            .filter(function([name]) {
+                if ( !name.startsWith('function zeta_') ) { return false; }
+                if ( this.includes(name) ) { return false; }
+                return true;
+            }.bind( Array.from(scriptletFunctions.keys()) )
+			.map(function([name, [token]]) {
+				return [ token, name ];
+			})
+        ;
         beginCode = safeReplace(beginCode, 'self.$scriptletDepFunctionRefs$',
-            `/* ${userdeps.length} */ [${userdeps.join(',')}]`
+            `/* ${userdeps.length} */ [${userdeps.map( ( a ) => a.join(',') ).join(',')}]`
         );
         beginCode = safeReplace(beginCode, 'self.$scriptletFunctions$',
-            Array.from(allFunctions.values()).sort((a, b) => {
+            Array.from(allFunctions.entries()).sort(([a], [b]) => {
                 if ( a.startsWith('function zeta_') ) {
                     if ( b.startsWith('function zeta_') ) {
                         const amatch = /[^ ]+\n/.exec(a);
@@ -319,7 +320,7 @@ export function commitFramework(beginTemplate, endTemplate, secret) {
                     }
                 }
                 return a.localeCompare(b);
-            }).join('\n\n')
+            }).map( ([, [, a]]) => a ).join('\n\n')
         );
         let endCode = safeReplace(endTemplate, 'self.$scriptletSecret$', JSON.stringify(secret));
         stats[world] = { beginCode, endCode };
@@ -336,7 +337,7 @@ export function importScriptlet(details) {
     const code = /^function\s+[^(]+\(.*?\)\s*\{.*\}$/s.test(funcBody)
         ? `function ${funcName}(...args) { // ${name}\n(${funcBody})(...args)\n}`
         : `function ${funcName}() { // ${name}\n${funcBody}\n}`;
-    const entry = { name: funcName, code, world: details.world ?? 'MAIN',
+    const entry = { name: funcName, token: name, code, world: details.world ?? 'MAIN',
         requiresTrust: details.requiresTrust === true,
     };
     if ( Array.isArray(details.dependencies) ) {
